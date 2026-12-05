@@ -68,6 +68,48 @@ export const estacionamentoModel = {
     return novaReserva;
   },
 
+  obterPorId(id) {
+    return this.listar().find(item => item.id === Number(id));
+  },
+
+  atualizar(id, dados) {
+    const reservas = this.listar();
+    const atual = reservas.find(item => item.id === Number(id));
+    if (!atual) {
+      throw new Error("Reserva não encontrada.");
+    }
+
+    const placa = dados.placa.trim().toUpperCase();
+    const vaga = dados.vaga;
+
+    if (reservas.some(item => item.id !== atual.id && item.placa.toUpperCase() === placa)) {
+      throw new Error("Já existe um cadastro para esta placa.");
+    }
+    if (reservas.some(item => item.id !== atual.id && item.vaga === vaga)) {
+      throw new Error("Esta vaga já está ocupada. Selecione outra vaga.");
+    }
+    if (!this.listarTodasAsVagas().includes(vaga)) {
+      throw new Error("Selecione uma vaga válida.");
+    }
+
+    const atualizada = {
+      ...atual,
+      ...dados,
+      id: atual.id,
+      entrada: atual.entrada,
+      placa,
+      proprietario: dados.proprietario.trim(),
+      apartamento: dados.apartamento.trim(),
+      bloco: dados.bloco.trim(),
+      modelo: dados.modelo.trim(),
+      cor: (dados.cor || "").trim(),
+      foto: dados.foto || ""
+    };
+
+    gravarReservas(reservas.map(item => (item.id === atual.id ? atualizada : item)));
+    return atualizada;
+  },
+
   remover(id) {
     const atualizadas = this.listar().filter(item => item.id !== Number(id));
     gravarReservas(atualizadas);
