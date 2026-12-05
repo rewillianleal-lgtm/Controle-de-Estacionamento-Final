@@ -105,6 +105,7 @@ export default function Cadastro() {
       } else {
         controller.salvar(dados);
       }
+      window.alert(editando ? "Alterações salvas com sucesso!" : "Cadastro realizado com sucesso!");
       setSucesso(true);
       setForm(initialForm);
       setTimeout(() => navigate(editando ? "/disponiveis" : "/reservas"), 900);
