@@ -11,6 +11,16 @@ export const estacionamentoController = {
     return reserva;
   },
 
+  obterPorId(id) {
+    return estacionamentoModel.obterPorId(id);
+  },
+
+  atualizar(id, dados) {
+    const reserva = estacionamentoModel.atualizar(id, dados);
+    console.log("Reserva atualizada com sucesso:", reserva);
+    return reserva;
+  },
+
   remover(id) {
     const resultado = estacionamentoModel.remover(id);
     console.log("Reserva removida. ID:", id);
