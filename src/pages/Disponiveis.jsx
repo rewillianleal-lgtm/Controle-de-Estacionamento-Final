@@ -109,7 +109,7 @@ export default function Disponiveis() {
               <div><span>Bloco</span><strong>{selecionada.bloco || "Não informado"}</strong></div>
               <div className="detail-full"><span>Horário de entrada</span><strong>{formatarEntrada(selecionada.entrada)}</strong></div>
             </div>
-            <div className="modal-actions"><button className="button secondary" type="button" onClick={() => setSelecionada(null)}>Fechar</button><Link className="button primary" to="/reservas" onClick={() => setSelecionada(null)}>Ver reservas</Link></div>
+            <div className="modal-actions"><button className="button secondary" type="button" onClick={() => setSelecionada(null)}>Fechar</button><Link className="button secondary" to={`/cadastro?editar=${selecionada.id}`}>✎ Editar</Link><Link className="button primary" to="/reservas" onClick={() => setSelecionada(null)}>Ver reservas</Link></div>
           </section>
         </div>
       )}
